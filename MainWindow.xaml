@@ -1,0 +1,52 @@
+﻿<Window x:Class="PcPartsProduction.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:PcPartsProduction.ViewModels"
+        xmlns:vmPages="clr-namespace:PcPartsProduction.ViewModels.Pages"
+        xmlns:views="clr-namespace:PcPartsProduction.Views"
+        Title="Учёт производства комплектующих для ПК"
+        Height="650" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F0F2F5">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vmPages:ComponentsViewModel}">
+            <views:ComponentsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:OrdersViewModel}">
+            <views:OrdersView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:StatsViewModel}">
+            <views:StatsView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель навигации -->
+        <Border Grid.Row="0" Background="#2E3A46" Padding="8">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Комплектующие"
+                        Command="{Binding ShowComponentsCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+                <Button Content="Заказы"
+                        Command="{Binding ShowOrdersCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+                <Button Content="Статистика"
+                        Command="{Binding ShowStatsCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Текущий экран -->
+        <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}" Margin="8"/>
+    </Grid>
+</Window>

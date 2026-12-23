@@ -1,0 +1,73 @@
+﻿<UserControl x:Class="PcPartsProduction.Views.StatsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Сводка -->
+        <Border Grid.Row="0" Style="{StaticResource PanelStyle}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Всего заказов:" FontWeight="Bold" Margin="0,0,5,0"/>
+                <TextBlock Text="{Binding TotalOrders}" Margin="0,0,20,0"/>
+                <TextBlock Text="Завершено:" FontWeight="Bold" Margin="0,0,5,0"/>
+                <TextBlock Text="{Binding CompletedOrders}" Margin="0,0,20,0"/>
+                <TextBlock Text="Общая сумма:" FontWeight="Bold" Margin="0,0,5,0"/>
+                <TextBlock Text="{Binding GrandTotal, StringFormat=N2}" Foreground="{StaticResource SuccessBrush}" FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Поиск / фильтр / сортировка -->
+        <Border Grid.Row="1" Style="{StaticResource PanelStyle}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Поиск:" Margin="0,0,5,0"/>
+                <TextBox Width="160" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,15,0"/>
+
+                <TextBlock Text="Месяц:" Margin="0,0,5,0"/>
+                <ComboBox Width="110" ItemsSource="{Binding MonthOptions}" SelectedItem="{Binding FilterMonth}" Margin="0,0,15,0"/>
+
+                <TextBlock Text="Статус:" Margin="0,0,5,0"/>
+                <ComboBox Width="120" ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding FilterStatus}" Margin="0,0,15,0"/>
+
+                <TextBlock Text="Сортировка:" Margin="0,0,5,0"/>
+                <ComboBox Width="120" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SortBy}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Гистограмма по отфильтрованным данным -->
+        <Border Grid.Row="2" Style="{StaticResource PanelStyle}">
+            <ItemsControl ItemsSource="{Binding Rows}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="6,0" VerticalAlignment="Bottom" ToolTip="{Binding Name}">
+                            <TextBlock Text="{Binding Sum, StringFormat=N0}" HorizontalAlignment="Center" FontSize="10"/>
+                            <Rectangle Width="36" Height="{Binding BarHeight}" Fill="{StaticResource PrimaryBrush}" VerticalAlignment="Bottom"/>
+                            <TextBlock Text="{Binding Month}" HorizontalAlignment="Center" FontSize="11" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
+        <!-- Таблица -->
+        <DataGrid Grid.Row="3" ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Комплектующее" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Месяц" Binding="{Binding Month}" Width="90"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                <DataGridTextColumn Header="Заказов" Binding="{Binding Orders}" Width="80"/>
+                <DataGridTextColumn Header="Штук" Binding="{Binding Units}" Width="70"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding Sum, StringFormat=N2}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
